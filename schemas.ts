@@ -1,0 +1,32 @@
+import { z } from "zod";
+
+export const policySchema = z.object({
+  provider: z.string().min(2, { message: "Provider is required and must be at least 2 characters." }),
+  plan: z.string().min(1, { message: "Plan is required." }),
+  policyNumber: z.string().min(2, { message: "Policy number is required and must be at least 2 characters." }),
+  agentCode: z.string().min(1, { message: "Agent code is required." }),
+  sumAssured: z.coerce.number({invalid_type_error: "Sum assured must be a number."}).min(1, { message: "Sum assured is required." }),
+  beneficiary: z.string().min(2, { message: "Beneficiary is required and must be at least 2 characters." }),
+  premium: z.coerce.number({invalid_type_error: "Premium must be a number."}).min(1, { message: "Premium is required." }),
+  renewalDate: z.date().optional(),
+  doc: z.date().optional(),
+  dob: z.date().optional(),
+  customFields: z.array(z.object({
+    key: z.string(),
+    value: z.string(),
+  })).optional(),
+  lifeAssuredName: z.string().min(2, { message: "Life assured's name is required." }),
+  age: z.coerce.number({ required_error: "Age is required."}).int().min(0, { message: "Age must be a positive number."}).max(100),
+  proposer: z.string().optional(),
+  term: z.coerce.number({ required_error: "Term is required."}).int().min(1),
+  ppt: z.coerce.number({ required_error: "PPT is required."}).int().min(1),
+  mode: z.enum(['Yearly', 'Half-yearly', 'Quarterly', 'Monthly', 'Single'], { required_error: "Mode of premium is required."}),
+  addb: z.boolean().default(false).optional(),
+  termRider: z.boolean().default(false).optional(),
+  cir: z.boolean().default(false).optional(),
+  pwb: z.boolean().default(false).optional(),
+  address: z.string().min(1, { message: "Address is required." }),
+  phone: z.string().min(1, { message: "Phone number is required." }),
+  email: z.string().email({ message: "Invalid email address." }).optional().or(z.literal("")),
+  bankAccount: z.string().optional(),
+});
